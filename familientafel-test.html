@@ -3,7 +3,7 @@
 
 /* Familienspielstand: bewusst ohne Rangfolge */
 .familienstand{margin:18px 0}.familienkarten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.familienkarte{border:2px solid #e1d7f8;background:#f3edff;border-radius:16px;text-align:center;padding:11px 5px;font-size:13px}.familienkarte .figur{font-size:38px;display:block}.familienkarte strong{font-size:17px;display:block}.familienkarte .zahl{font-size:clamp(23px,4vw,36px);display:block;color:#443780;font-weight:900}.familienkarte small{font-size:12px}.konto{border-radius:16px;background:#fff3d4;padding:12px;margin:12px 0;font-size:15px}.konto input{display:block;width:100%;margin:7px 0 11px;padding:13px;border:2px solid #ad9bd1;border-radius:12px;font-size:16px}.konto button{padding:10px 18px;border:0;border-radius:11px;background:#6845a8;color:white;font-size:16px;font-weight:bold}.konto #ausloggen{background:#e2d8f8;color:#35265e}.hinweis{font-size:13px;color:#475d76;margin:8px 0}#syncstatus{font-size:13px;color:#475d76}@media(max-width:390px){.familienkarte{padding:7px 3px}.familienkarte strong{font-size:15px}}
-</style></head><body><main class="wrap"><header class="header"><div class="castle">🏰🦊🦉🐉</div><h1>Mathe-Abenteuer</h1><p>Die magische Schatzreise für Lenia, Mila und Jannes</p></header><section class="panel familienstand" aria-label="Gemeinsame Fortschrittsanzeige"><h2 class="center">🌟 Unsere Familientafel</h2><div class="familienkarten" id="familienkarten"><div class="familienkarte"><span class="figur">🦊</span><strong>Lenia</strong><span class="zahl" id="lenia-total">–</span><small>Aufgaben bearbeitet</small><p id="lenia-correct">– richtig</p><small id="lenia-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🦉</span><strong>Mila</strong><span class="zahl" id="mila-total">–</span><small>Aufgaben bearbeitet</small><p id="mila-correct">– richtig</p><small id="mila-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🐉</span><strong>Jannes</strong><span class="zahl" id="jannes-total">–</span><small>Aufgaben bearbeitet</small><p id="jannes-correct">– richtig</p><small id="jannes-rain">– Sternenregen</small></div></div><p class="hinweis center hidden" id="servercheck" aria-live="polite"></p><p class="hinweis center" id="syncstatus" aria-live="polite">Firebase-Verbindung wird geladen …</p></section><section id="konto" class="panel konto hidden"><h2>🔐 Familien-Anmeldung</h2><p id="konto-info">Bitte mit deinem Spielerzugang anmelden.</p><div id="loginfelder"><label>E-Mail-Adresse<input id="emailInput" type="email" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Passwort<input id="passwordInput" type="password" autocomplete="current-password"></label><button id="einloggen" type="button">Anmelden</button></div><button id="ausloggen" class="hidden" type="button">Abmelden</button><p class="hinweis" id="konto-fehler" aria-live="polite"></p></section><section class="panel" id="welcome"><h2 class="center">Wer spielt heute?</h2><div class="profiles" id="profiles"></div><div class="world">🌳 🗝️ 🏰 💎 🎁<small>Jede richtige Lösung bringt dich näher zum Schatz!</small></div><h2>Spielart wählen</h2><div class="modegrid"><button class="secondary selectedmode" id="solo">🧒 Allein spielen</button><button class="secondary" id="family">👨‍👩‍👧‍👦 Familienspiel</button></div><h2>Themenwelt</h2><div class="topics" id="topics"></div><div class="stats" id="records"></div><button class="primary" id="start">🚀 Auf Schatzsuche!</button><p class="center">8 Aufgaben je Runde · Sternenregen bei 8 richtigen Lösungen im ersten Versuch</p></section><section class="panel hidden" id="game"><div class="progress"><span id="player"></span><span id="score"></span></div><div id="track" class="track"></div><div class="world"><span id="world">🌳 🏰 🎁</span><small id="worldLabel"></small></div><div class="question"><div class="prompt" id="prompt"></div><div class="art" id="art"></div><div class="equation" id="equation"></div><button class="secondary" id="speak">🔊 Aufgabe vorlesen</button></div><div class="options" id="options"></div><div class="feedback hidden" id="feedback" aria-live="polite"></div><button class="primary hidden" id="next">🌟 Nächste Schatzaufgabe</button><button class="secondary" id="home">🏠 Zurück zur Auswahl</button></section><section class="panel hidden center" id="finish"><div style="font-size:75px">🏆🎉🎁</div><h2>Schatz gefunden!</h2><p id="finalMessage"></p><h2 id="finalScore"></h2><button class="primary" id="again">🔁 Neues Abenteuer</button><button class="secondary" id="choose">🏠 Andere Spielfigur</button></section><div class="footer">Mathe-Abenteuer · Sternenregen und Familientafel · 8 Aufgaben je Runde</div></main><div id="starLayer" class="stars" aria-hidden="true"></div><div id="starMessage" class="starmsg hidden" aria-live="polite"></div><script>
+</style></head><body><main class="wrap"><header class="header"><div class="castle">🏰🦊🦉🐉</div><h1>Mathe-Abenteuer</h1><p>Die magische Schatzreise für Lenia, Mila und Jannes</p></header><section class="panel familienstand" aria-label="Gemeinsame Fortschrittsanzeige"><h2 class="center">🌟 Unsere Familientafel</h2><div class="familienkarten" id="familienkarten"><div class="familienkarte"><span class="figur">🦊</span><strong>Lenia</strong><span class="zahl" id="lenia-total">–</span><small>Aufgaben bearbeitet</small><p id="lenia-correct">– richtig</p><small id="lenia-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🦉</span><strong>Mila</strong><span class="zahl" id="mila-total">–</span><small>Aufgaben bearbeitet</small><p id="mila-correct">– richtig</p><small id="mila-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🐉</span><strong>Jannes</strong><span class="zahl" id="jannes-total">–</span><small>Aufgaben bearbeitet</small><p id="jannes-correct">– richtig</p><small id="jannes-rain">– Sternenregen</small></div></div><p class="hinweis center" id="syncstatus" aria-live="polite">Firebase-Verbindung wird geladen …</p></section><section id="konto" class="panel konto hidden"><h2>🔐 Familien-Anmeldung</h2><p id="konto-info">Bitte mit deinem Spielerzugang anmelden.</p><div id="loginfelder"><label>E-Mail-Adresse<input id="emailInput" type="email" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Passwort<input id="passwordInput" type="password" autocomplete="current-password"></label><button id="einloggen" type="button">Anmelden</button></div><button id="ausloggen" class="hidden" type="button">Abmelden</button><p class="hinweis" id="konto-fehler" aria-live="polite"></p></section><section class="panel" id="welcome"><h2 class="center">Wer spielt heute?</h2><div class="profiles" id="profiles"></div><div class="world">🌳 🗝️ 🏰 💎 🎁<small>Jede richtige Lösung bringt dich näher zum Schatz!</small></div><h2>Spielart wählen</h2><div class="modegrid"><button class="secondary selectedmode" id="solo">🧒 Allein spielen</button><button class="secondary" id="family">👨‍👩‍👧‍👦 Familienspiel</button></div><h2>Themenwelt</h2><div class="topics" id="topics"></div><div class="stats" id="records"></div><button class="primary" id="start">🚀 Auf Schatzsuche!</button><p class="center">8 Aufgaben je Runde · Sternenregen bei 8 richtigen Lösungen im ersten Versuch</p></section><section class="panel hidden" id="game"><div class="progress"><span id="player"></span><span id="score"></span></div><div id="track" class="track"></div><div class="world"><span id="world">🌳 🏰 🎁</span><small id="worldLabel"></small></div><div class="question"><div class="prompt" id="prompt"></div><div class="art" id="art"></div><div class="equation" id="equation"></div><button class="secondary" id="speak">🔊 Aufgabe vorlesen</button></div><div class="options" id="options"></div><div class="feedback hidden" id="feedback" aria-live="polite"></div><button class="primary hidden" id="next">🌟 Nächste Schatzaufgabe</button><button class="secondary" id="home">🏠 Zurück zur Auswahl</button></section><section class="panel hidden center" id="finish"><div style="font-size:75px">🏆🎉🎁</div><h2>Schatz gefunden!</h2><p id="finalMessage"></p><h2 id="finalScore"></h2><button class="primary" id="again">🔁 Neues Abenteuer</button><button class="secondary" id="choose">🏠 Andere Spielfigur</button></section><div class="footer">Mathe-Abenteuer · Sternenregen und Familientafel · 8 Aufgaben je Runde</div></main><div id="starLayer" class="stars" aria-hidden="true"></div><div id="starMessage" class="starmsg hidden" aria-live="polite"></div><script>
 (function(){'use strict';
 const kids=[{id:'lenia',name:'Lenia',emoji:'🦊',grade:1,world:'Zauberwald'},{id:'mila',name:'Mila',emoji:'🦉',grade:3,world:'Sterneninsel'},{id:'jannes',name:'Jannes',emoji:'🐉',grade:3,world:'Drachenburg'}];
 const cats=[['mix','🎲 Gemischte Abenteuer'],['friends','❤️ Verliebte Zahlen'],['add','➕ Plus und Minus'],['pattern','🔢 Zahlenfolgen'],['story','🍎 Rechengeschichten'],['shape','🔷 Formen und Raum'],['time','🕒 Uhr und Zeit'],['money','🪙 Geld und Größen'],['times','✖️ Einmaleins'],['divide','➗ Teilen'],['wall','🧱 Zahlenmauern'],['data','📊 Daten und Zufall'],['riddle','🕵️ Zahlen-Detektive']];
@@ -70,7 +70,13 @@ try {
   const app = initializeApp(window.MATHE_FIREBASE_CONFIG);
   const auth = getAuth(app);
   const db = initializeFirestore(app, {localCache:memoryLocalCache()});
-  const refs = Object.fromEntries(ids.map(id => [id, doc(db,'spielstaende',id)]));
+  // The existing collection and Jannes's document have trailing spaces in Firestore.
+  const collectionId = 'spielstaende\u0020';
+  const documentIds = {
+    lenia: ['lenia\u0020', 'lenia'],
+    mila: ['mila\u0020', 'mila'],
+    jannes: ['jannes\u0020']
+  };
   let session;
 
   function showStatus(state) {
@@ -78,9 +84,8 @@ try {
     const errors = entries.filter(entry => entry.error);
     const denied = errors.filter(entry => entry.error === 'permission-denied' || entry.error === 'unauthenticated');
     const missing = ids.filter(id => state.documents.get(id)?.missing);
-    if (!state.checked && (missing.length === ids.length || state.waitExpired || errors.length)) checkServer(state);
     if (denied.length) status('Firebase verweigert den Lesezugriff für mindestens einen Spielstand. Bitte Konto und Firestore-Regeln prüfen.');
-    else if (missing.length) status('Firebase meldet: Kein Dokument unter spielstaende/' + missing.join(', spielstaende/') + '.');
+    else if (missing.length) status('Firebase findet keinen Spielstand für ' + missing.map(id => players[id]).join(', ') + '.');
     else if (errors.length) status('Firebase-Lesefehler (' + errors[0].error + '). Bitte Verbindung prüfen und die Seite neu laden.');
     else if (state.pending) status('Fortschritt wird gespeichert. Bitte Seite geöffnet lassen.');
     else if (ids.every(id => state.documents.get(id)?.online)) status('✓ Online synchronisiert · Änderungen erscheinen automatisch');
@@ -96,13 +101,51 @@ try {
       : 'Angemeldet · Familienansicht';
   }
 
+  function watchPlayer(state, id, index = 0, priorError) {
+    const ref = doc(db, collectionId, documentIds[id][index]);
+    const hasAlternative = index + 1 < documentIds[id].length;
+    const stop = onSnapshot(ref, {includeMetadataChanges:true}, snapshot => {
+      if (session !== state) return;
+      const previous = state.documents.get(id);
+      const online = !snapshot.metadata.fromCache;
+      if (online && !snapshot.exists() && hasAlternative && !previous?.ref) {
+        stop();
+        watchPlayer(state, id, index + 1, priorError);
+        return;
+      }
+      const data = online
+        ? (snapshot.exists() ? snapshot.data() : undefined)
+        : (previous?.data && snapshot.exists() ? snapshot.data() : previous?.data);
+      const entry = data
+        ? {data, online, ref}
+        : online && priorError
+          ? {error:priorError}
+          : {online:false, missing:online};
+      state.documents.set(id, entry);
+      renderBoard(id, data);
+      showAccount(state);
+      showStatus(state);
+    }, error => {
+      if (session !== state) return;
+      if (hasAlternative && error.code === 'permission-denied' && !state.documents.get(id)?.ref) {
+        stop();
+        watchPlayer(state, id, index + 1, error.code);
+        return;
+      }
+      state.documents.set(id, {error:error.code});
+      renderBoard(id);
+      showAccount(state);
+      showStatus(state);
+    });
+    state.unsubscribe.push(stop);
+  }
+
   onAuthStateChanged(auth, user => {
     if (session) {
       session.unsubscribe.forEach(stop => stop());
       clearTimeout(session.timer);
     }
     session = null;
-    $('servercheck').classList.add('hidden');
     ids.forEach(id => renderBoard(id));
     window.dispatchEvent(new Event('mathe-account-change'));
     $('loginfelder').classList.toggle('hidden', !!user);
@@ -123,64 +166,8 @@ try {
       showStatus(state);
     }, 10000);
 
-    for (const id of ids) {
-      state.unsubscribe.push(onSnapshot(refs[id], {includeMetadataChanges:true}, snapshot => {
-        if (session !== state) return;
-        const previous = state.documents.get(id);
-        const online = !snapshot.metadata.fromCache;
-        // A cache miss is not evidence that the server document is absent.
-        const data = online
-          ? (snapshot.exists() ? snapshot.data() : undefined)
-          : (previous?.data && snapshot.exists() ? snapshot.data() : previous?.data);
-        state.documents.set(id, {data, online, missing:online && !snapshot.exists()});
-        renderBoard(id, data);
-        showAccount(state);
-        showStatus(state);
-      }, error => {
-        if (session !== state) return;
-        state.documents.set(id, {error:error.code});
-        renderBoard(id);
-        showAccount(state);
-        showStatus(state);
-      }));
-    }
+    ids.forEach(id => watchPlayer(state, id));
   });
-
-  async function checkServer(state) {
-    state.checked = true;
-    const result = $('servercheck');
-    result.classList.remove('hidden');
-    result.textContent = 'Direkter Firestore-Test läuft …';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-    try {
-      const token = await state.user.getIdToken();
-      if (session !== state) return;
-      const base = 'https://firestore.googleapis.com/v1/projects/' +
-        encodeURIComponent(app.options.projectId) + '/databases/(default)/documents/';
-      const outcomes = await Promise.all(ids.map(async id => {
-        try {
-          const response = await fetch(base + refs[id].path, {
-            headers:{Authorization:'Bearer ' + token},
-            cache:'no-store',
-            signal:controller.signal
-          });
-          if (response.ok) return players[id] + ' gefunden';
-          const body = await response.json().catch(() => null);
-          const code = body?.error?.status;
-          return players[id] + ' · HTTP ' + response.status +
-            (typeof code === 'string' && /^[A-Z_]+$/.test(code) ? ' ' + code : '');
-        } catch {
-          return players[id] + (controller.signal.aborted ? ' · Zeitlimit' : ' · Verbindungsfehler');
-        }
-      }));
-      if (session === state) result.textContent = 'Direkter Firestore-Test: ' + outcomes.join(' / ');
-    } catch {
-      if (session === state) result.textContent = 'Direkter Firestore-Test: Anmeldung konnte nicht bestätigt werden.';
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
 
   $('konto').classList.remove('hidden');
   $('einloggen').onclick = async () => {
@@ -225,12 +212,14 @@ try {
     async record(id, correct, earnedRain) {
       const state = session;
       if (state?.role !== id || auth.currentUser?.uid !== state.user.uid) return;
+      const ref = state.documents.get(id)?.ref;
+      if (!ref) return;
       const changes = {aufgabenGesamt:increment(1), aufgabenRichtig:increment(correct ? 1 : 0)};
       if (earnedRain) changes.sternenregen = increment(1);
       state.pending++;
       showStatus(state);
       try {
-        await updateDoc(refs[id], changes);
+        await updateDoc(ref, changes);
       } catch (error) {
         if (session === state) accountMessage(error.code === 'permission-denied'
           ? 'Firebase hat das Speichern verweigert. Bitte die Schreibregel für dieses Kinderkonto prüfen.'
