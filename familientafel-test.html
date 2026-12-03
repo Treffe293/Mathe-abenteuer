@@ -3,7 +3,7 @@
 
 /* Familienspielstand: bewusst ohne Rangfolge */
 .familienstand{margin:18px 0}.familienkarten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.familienkarte{border:2px solid #e1d7f8;background:#f3edff;border-radius:16px;text-align:center;padding:11px 5px;font-size:13px}.familienkarte .figur{font-size:38px;display:block}.familienkarte strong{font-size:17px;display:block}.familienkarte .zahl{font-size:clamp(23px,4vw,36px);display:block;color:#443780;font-weight:900}.familienkarte small{font-size:12px}.konto{border-radius:16px;background:#fff3d4;padding:12px;margin:12px 0;font-size:15px}.konto input{display:block;width:100%;margin:7px 0 11px;padding:13px;border:2px solid #ad9bd1;border-radius:12px;font-size:16px}.konto button{padding:10px 18px;border:0;border-radius:11px;background:#6845a8;color:white;font-size:16px;font-weight:bold}.konto #ausloggen{background:#e2d8f8;color:#35265e}.hinweis{font-size:13px;color:#475d76;margin:8px 0}#syncstatus{font-size:13px;color:#475d76}@media(max-width:390px){.familienkarte{padding:7px 3px}.familienkarte strong{font-size:15px}}
-</style></head><body><main class="wrap"><header class="header"><div class="castle">🏰🦊🦉🐉</div><h1>Mathe-Abenteuer</h1><p>Die magische Schatzreise für Lenia, Mila und Jannes</p></header><section class="panel familienstand" aria-label="Gemeinsame Fortschrittsanzeige"><h2 class="center">🌟 Unsere Familientafel</h2><div class="familienkarten" id="familienkarten"><div class="familienkarte"><span class="figur">🦊</span><strong>Lenia</strong><span class="zahl" id="lenia-total">–</span><small>Aufgaben bearbeitet</small><p id="lenia-correct">– richtig</p><small id="lenia-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🦉</span><strong>Mila</strong><span class="zahl" id="mila-total">–</span><small>Aufgaben bearbeitet</small><p id="mila-correct">– richtig</p><small id="mila-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🐉</span><strong>Jannes</strong><span class="zahl" id="jannes-total">–</span><small>Aufgaben bearbeitet</small><p id="jannes-correct">– richtig</p><small id="jannes-rain">– Sternenregen</small></div></div><p class="hinweis center" id="syncstatus" aria-live="polite">Firebase-Verbindung wird geladen …</p></section><section id="konto" class="panel konto hidden"><h2>🔐 Familien-Anmeldung</h2><p id="konto-info">Bitte mit deinem Spielerzugang anmelden.</p><div id="loginfelder"><label>E-Mail-Adresse<input id="emailInput" type="email" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Passwort<input id="passwordInput" type="password" autocomplete="current-password"></label><button id="einloggen" type="button">Anmelden</button></div><button id="ausloggen" class="hidden" type="button">Abmelden</button><p class="hinweis" id="konto-fehler" aria-live="polite"></p></section><section class="panel" id="welcome"><h2 class="center">Wer spielt heute?</h2><div class="profiles" id="profiles"></div><div class="world">🌳 🗝️ 🏰 💎 🎁<small>Jede richtige Lösung bringt dich näher zum Schatz!</small></div><h2>Spielart wählen</h2><div class="modegrid"><button class="secondary selectedmode" id="solo">🧒 Allein spielen</button><button class="secondary" id="family">👨‍👩‍👧‍👦 Familienspiel</button></div><h2>Themenwelt</h2><div class="topics" id="topics"></div><div class="stats" id="records"></div><button class="primary" id="start">🚀 Auf Schatzsuche!</button><p class="center">8 Aufgaben je Runde · Sternenregen bei 8 richtigen Lösungen im ersten Versuch</p></section><section class="panel hidden" id="game"><div class="progress"><span id="player"></span><span id="score"></span></div><div id="track" class="track"></div><div class="world"><span id="world">🌳 🏰 🎁</span><small id="worldLabel"></small></div><div class="question"><div class="prompt" id="prompt"></div><div class="art" id="art"></div><div class="equation" id="equation"></div><button class="secondary" id="speak">🔊 Aufgabe vorlesen</button></div><div class="options" id="options"></div><div class="feedback hidden" id="feedback" aria-live="polite"></div><button class="primary hidden" id="next">🌟 Nächste Schatzaufgabe</button><button class="secondary" id="home">🏠 Zurück zur Auswahl</button></section><section class="panel hidden center" id="finish"><div style="font-size:75px">🏆🎉🎁</div><h2>Schatz gefunden!</h2><p id="finalMessage"></p><h2 id="finalScore"></h2><button class="primary" id="again">🔁 Neues Abenteuer</button><button class="secondary" id="choose">🏠 Andere Spielfigur</button></section><div class="footer">Mathe-Abenteuer · Sternenregen und Familientafel · 8 Aufgaben je Runde</div></main><div id="starLayer" class="stars" aria-hidden="true"></div><div id="starMessage" class="starmsg hidden" aria-live="polite"></div><script>
+</style></head><body><main class="wrap"><header class="header"><div class="castle">🏰🦊🦉🐉</div><h1>Mathe-Abenteuer</h1><p>Die magische Schatzreise für Lenia, Mila und Jannes</p></header><section class="panel familienstand" aria-label="Gemeinsame Fortschrittsanzeige"><h2 class="center">🌟 Unsere Familientafel</h2><div class="familienkarten" id="familienkarten"><div class="familienkarte"><span class="figur">🦊</span><strong>Lenia</strong><span class="zahl" id="lenia-total">–</span><small>Aufgaben bearbeitet</small><p id="lenia-correct">– richtig</p><small id="lenia-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🦉</span><strong>Mila</strong><span class="zahl" id="mila-total">–</span><small>Aufgaben bearbeitet</small><p id="mila-correct">– richtig</p><small id="mila-rain">– Sternenregen</small></div><div class="familienkarte"><span class="figur">🐉</span><strong>Jannes</strong><span class="zahl" id="jannes-total">–</span><small>Aufgaben bearbeitet</small><p id="jannes-correct">– richtig</p><small id="jannes-rain">– Sternenregen</small></div></div><p class="hinweis center" id="syncstatus" aria-live="polite">Firebase-Verbindung wird geladen …</p></section><section id="konto" class="panel konto hidden"><h2>🔐 Familien-Anmeldung</h2><p id="konto-info">Bitte mit deinem Spielerzugang anmelden.</p><div id="loginfelder"><label>Vorname oder E-Mail-Adresse<input id="emailInput" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Passwort<input id="passwordInput" type="password" autocomplete="current-password"></label><button id="einloggen" type="button">Anmelden</button></div><button id="ausloggen" class="hidden" type="button">Abmelden</button><p class="hinweis" id="konto-fehler" aria-live="polite"></p></section><section class="panel" id="welcome"><h2 class="center">Wer spielt heute?</h2><div class="profiles" id="profiles"></div><div class="world">🌳 🗝️ 🏰 💎 🎁<small>Jede richtige Lösung bringt dich näher zum Schatz!</small></div><h2>Spielart wählen</h2><div class="modegrid"><button class="secondary selectedmode" id="solo">🧒 Allein spielen</button><button class="secondary" id="family">👨‍👩‍👧‍👦 Familienspiel</button></div><h2>Themenwelt</h2><div class="topics" id="topics"></div><div class="stats" id="records"></div><button class="primary" id="start">🚀 Auf Schatzsuche!</button><p class="center">8 Aufgaben je Runde · Sternenregen bei 8 richtigen Lösungen im ersten Versuch</p></section><section class="panel hidden" id="game"><div class="progress"><span id="player"></span><span id="score"></span></div><div id="track" class="track"></div><div class="world"><span id="world">🌳 🏰 🎁</span><small id="worldLabel"></small></div><div class="question"><div class="prompt" id="prompt"></div><div class="art" id="art"></div><div class="equation" id="equation"></div><button class="secondary" id="speak">🔊 Aufgabe vorlesen</button></div><div class="options" id="options"></div><div class="feedback hidden" id="feedback" aria-live="polite"></div><button class="primary hidden" id="next">🌟 Nächste Schatzaufgabe</button><button class="secondary" id="home">🏠 Zurück zur Auswahl</button></section><section class="panel hidden center" id="finish"><div style="font-size:75px">🏆🎉🎁</div><h2>Schatz gefunden!</h2><p id="finalMessage"></p><h2 id="finalScore"></h2><button class="primary" id="again">🔁 Neues Abenteuer</button><button class="secondary" id="choose">🏠 Andere Spielfigur</button></section><div class="footer">Mathe-Abenteuer · Sternenregen und Familientafel · 8 Aufgaben je Runde</div></main><div id="starLayer" class="stars" aria-hidden="true"></div><div id="starMessage" class="starmsg hidden" aria-live="polite"></div><script>
 (function(){'use strict';
 const kids=[{id:'lenia',name:'Lenia',emoji:'🦊',grade:1,world:'Zauberwald'},{id:'mila',name:'Mila',emoji:'🦉',grade:3,world:'Sterneninsel'},{id:'jannes',name:'Jannes',emoji:'🐉',grade:3,world:'Drachenburg'}];
 const cats=[['mix','🎲 Gemischte Abenteuer'],['friends','❤️ Verliebte Zahlen'],['add','➕ Plus und Minus'],['pattern','🔢 Zahlenfolgen'],['story','🍎 Rechengeschichten'],['shape','🔷 Formen und Raum'],['time','🕒 Uhr und Zeit'],['money','🪙 Geld und Größen'],['times','✖️ Einmaleins'],['divide','➗ Teilen'],['wall','🧱 Zahlenmauern'],['data','📊 Daten und Zufall'],['riddle','🕵️ Zahlen-Detektive']];
@@ -93,9 +93,25 @@ try {
     else status('Verbinde mit der Familientafel …');
   }
 
+  function loginName(value) {
+    const name = value.trim().toLowerCase();
+    return name === 'lenya' ? 'lenia' : name;
+  }
+
+  function savedEmail(name) {
+    try { return localStorage.getItem('mathe-login-' + name) }
+    catch { return null }
+  }
+
   function showAccount(state) {
     const owned = ids.filter(id => state.documents.get(id)?.data?.uid === state.user.uid);
     state.role = owned.length === 1 ? owned[0] : null;
+    if (state.role && state.user.email && !state.loginHintSaved) {
+      // Remember the child's account address on this device after Firebase verifies ownership.
+      try { localStorage.setItem('mathe-login-' + state.role, state.user.email) }
+      catch { /* The full email address remains available as a sign-in option. */ }
+      state.loginHintSaved = true;
+    }
     $('konto-info').textContent = state.role
       ? 'Angemeldet als ' + players[state.role]
       : 'Angemeldet · Familienansicht';
@@ -152,7 +168,7 @@ try {
     $('ausloggen').classList.toggle('hidden', !user);
     accountMessage('');
     if (!user) {
-      $('konto-info').textContent = 'Melde dich mit deinem persönlichen Firebase-Spielerzugang an.';
+      $('konto-info').textContent = 'Melde dich mit deinem Vornamen und Passwort an. Auf einem neuen Gerät bitte beim ersten Mal die E-Mail-Adresse verwenden.';
       status('Anmeldung erforderlich, um den gemeinsamen Spielstand zu sehen.');
       return;
     }
@@ -171,10 +187,20 @@ try {
 
   $('konto').classList.remove('hidden');
   $('einloggen').onclick = async () => {
-    $('einloggen').disabled = true;
+    if ($('einloggen').disabled) return;
     accountMessage('');
+    const entered = $('emailInput').value.trim();
+    const name = loginName(entered);
+    const email = entered.includes('@') ? entered : ids.includes(name) ? savedEmail(name) : null;
+    if (!email) {
+      accountMessage(ids.includes(name)
+        ? 'Bitte melde dich auf diesem Gerät einmal mit deiner E-Mail-Adresse an. Danach reicht dein Vorname.'
+        : 'Bitte gib Lenia, Mila, Jannes oder deine E-Mail-Adresse ein.');
+      return;
+    }
+    $('einloggen').disabled = true;
     try {
-      await signInWithEmailAndPassword(auth, $('emailInput').value.trim(), $('passwordInput').value);
+      await signInWithEmailAndPassword(auth, email, $('passwordInput').value);
       $('passwordInput').value = '';
     } catch (error) {
       accountMessage(error.code === 'auth/network-request-failed'
@@ -184,6 +210,12 @@ try {
       $('einloggen').disabled = false;
     }
   };
+  for (const id of ['emailInput', 'passwordInput']) {
+    $(id).addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) $('einloggen').click();
+    });
+  }
+
   $('ausloggen').onclick = async () => {
     if (session?.pending) {
       accountMessage('Bitte warte, bis dein Fortschritt gespeichert ist.');
