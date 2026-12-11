@@ -268,3 +268,23 @@ try {
 }
 </script>
 </body></html>
+<script>
+(function(){
+  const email=document.getElementById('emailInput'), password=document.getElementById('passwordInput');
+  const label=email.parentElement, passLabel=password.parentElement;
+  const names=[['lenia','Lenia','🦊'],['mila','Mila','🦉'],['jannes','Jannes','🐉']];
+  const panel=document.createElement('div'); panel.className='profiles'; panel.setAttribute('aria-label','Wer möchte spielen?');
+  const other=document.createElement('button'); other.type='button'; other.textContent='Anderes Konto / erstmalige Anmeldung'; other.style.cssText='margin:10px 0;background:#e2d8f8;color:#35265e;font-size:13px';
+  function select(id,name,focus=true){
+    let known=false; try{known=!!(id&&localStorage.getItem('mathe-login-'+id))}catch(e){}
+    email.value=known?id:''; label.classList.toggle('hidden',known); password.value='';
+    passLabel.firstChild.textContent=name?'Passwort für '+name:'Passwort';
+    panel.querySelectorAll('button').forEach(b=>{const selected=b.dataset.player===id;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));b.style.background=selected?'#fff1bf':'#f3edff';b.style.borderColor=selected?'#ecb62c':'#e1d7f8'});
+    document.getElementById('konto-fehler').textContent=id&&!known?'Beim ersten Mal auf diesem Gerät bitte einmal die E-Mail-Adresse eingeben. Danach genügt dein Name.':'';
+    if(focus)(known?password:email).focus();
+  }
+  names.forEach(([id,name,emoji])=>{const b=document.createElement('button');b.type='button';b.className='profile';b.dataset.player=id;b.setAttribute('aria-pressed','false');b.style.cssText='background:#f3edff;color:#302d65;border:3px solid #e1d7f8;padding:8px 2px;min-height:100px';b.innerHTML='<span class="avatar">'+emoji+'</span>'+name;b.onclick=()=>select(id,name);panel.appendChild(b)});
+  other.onclick=()=>select(null,null); label.before(panel,other);
+  window.addEventListener('mathe-account-change',()=>select(null,null,false));
+})();
+</script>
